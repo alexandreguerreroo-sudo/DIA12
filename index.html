@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Só Carne | Dia dos Namorados Premium</title>
+    <!-- Fontes do Google: Playfair Display para títulos luxuosos e Montserrat para textos modernos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome para ícones profissionais -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        :root {
+            --cor-preto-profundo: #060606;
+            --cor-preto-card: #121212;
+            --cor-vermelho: #e60026;
+            --cor-vermelho-hover: #b3001e;
+            --cor-branco: #ffffff;
+            --cor-cinza-claro: #f4f4f4;
+            --cor-cinza-texto: #a0a0a0;
+            --transicao-suave: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cor-preto-profundo);
+            color: var(--cor-branco);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- ESTRUTURA DE PÁGINAS INDEPENDENTES --- */
+        .pagina {
+            display: none; /* Esconde todas as páginas por padrão */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            padding: 140px 8% 80px 8%;
+            min-height: 85vh;
+        }
+
+        .pagina.page-active {
+            display: block; /* Mostra apenas a página ativa */
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ajuste específico para a Home (Hero) para ocupar a tela inteira */
+        #inicio.pagina {
+            padding: 0;
+            height: 100vh;
+        }
+
+        /* --- MENU DE NAVEGAÇÃO ORGANIZADO --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(6, 6, 6, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(230, 0, 38, 0.15);
+            z-index: 1000;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transicao-suave);
+        }
+
+        header.scrolled {
+            padding: 15px 8%;
+            background: rgba(6, 6, 6, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--cor-branco);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo i {
+            color: var(--cor-vermelho);
+            font-size: 1.5rem;
+            animation: pulsarCoracao 1.6s infinite ease-in-out;
+        }
+
+        .logo span {
+            color: var(--cor-vermelho);
+            font-weight: 400;
+        }
+
+        /* Links de Navegação do Menu */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        nav a {
+            color: var(--cor-branco);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transicao-suave);
+            position: relative;
+            padding: 5px 0;
+            cursor: pointer;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--cor-vermelho);
+            transition: var(--transicao-suave);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--cor-vermelho);
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .cta-header {
+            background-color: var(--cor-vermelho);
+            color: var(--cor-branco);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 1px solid var(--cor-vermelho);
+        }
+
+        .cta-header:hover {
+            background-color: transparent;
+            color: var(--cor-vermelho);
+            border-color: var(--cor-vermelho);
+        }
+
+        /* Menu Hamburguer (Mobile) */
+        .menu-toggle {
+            display: none;
+            color: var(--cor-branco);
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: var(--transicao-suave);
+        }
+
+        /* --- BANNER INICIAL COM VÍDEO E CONTAGEM REGRESSIVA --- */
+        .banner-hero {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 8%;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.45) contrast(1.1);
+        }
+
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, var(--cor-preto-profundo) 8%, rgba(6, 6, 6, 0.4) 50%, var(--cor-preto-profundo) 95%);
+            z-index: -1;
+        }
+
+        .banner-conteudo {
+            max-width: 900px;
+            animation: subirFade 1.2s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-conteudo .tag-inicial {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(230, 0, 38, 0.15);
+            border: 1px solid rgba(230, 0, 38, 0.4);
+            color: var(--cor-vermelho);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .banner-conteudo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.8rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: var(--cor-branco);
+        }
+
+        .banner-conteudo p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 300;
+            color: var(--cor-cinza-claro);
+            max-width: 700px;
+            margin: 0 auto 35px;
+        }
+
+        /* Contador Regressivo */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px auto 40px;
+            max-width: 500px;
+        }
+
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            min-width: 85px;
+            flex: 1;
+        }
+
+        .countdown-num {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--cor-vermelho);
+            font-family: 'Playfair Display', serif;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--cor-cinza-texto);
+        }
+
+        .botoes-banner {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-principal, .btn-secundario {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 38px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: var(--transicao-suave);
+            cursor: pointer;
+        }
+
+        .btn-principal {
+            background-color: var(--cor-vermelho);
+            color: var(--cor-branco);
+            box-shadow: 0 8px 25px rgba(230, 0, 38, 0.35);
+        }
+
+        .btn-principal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(230, 0, 38, 0.55);
+            background-color: var(--cor-vermelho-hover);
+        }
+
+        .btn-secundario {
+            background-color: transparent;
+            color: var(--cor-branco);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secundario:hover {
+            border-color: var(--cor-vermelho);
+            background-color: rgba(230, 0, 38, 0.05);
+            color: var(--cor-vermelho);
+        }
+
+        /* --- CONFIGURAÇÕES DE SEÇÕES GERAIS --- */
+        .cabecalho-secao {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .cabecalho-secao span {
+            color: var(--cor-vermelho);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .cabecalho-secao h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--cor-branco);
+        }
+
+        .cabecalho-secao::after {
+            content: ' ';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--cor-vermelho);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- SEÇÃO 1: FOTOS (MEMÓRIAS) --- */
+        .galeria-grade {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .galeria-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 400px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transicao-suave);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .galeria-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(6, 6, 6, 0.9) 10%, rgba(230, 0, 38, 0.4) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: var(--transicao-suave);
+        }
+
+        .galeria-overlay i {
+            font-size: 1.8rem;
+            color: var(--cor-branco);
+            margin-bottom: 10px;
+            align-self: flex-start;
+        }
+
+        .galeria-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .galeria-overlay p {
+            font-size: 0.85rem;
+            color: var(--cor-cinza-claro);
+        }
+
+        .galeria-item:hover {
+            transform: translateY(-8px);
+            border-color: rgba(230, 0, 38, 0.5);
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .galeria-item:hover .galeria-overlay {
+            opacity: 1;
+        }
+
+        /* --- SEÇÃO 2: FRASES (INSPIRAÇÕES DO AMOR) --- */
+        #frases-wrapper {
+            background: linear-gradient(180deg, var(--cor-preto-profundo) 0%, #120305 50%, var(--cor-preto-profundo) 100%);
+            padding: 40px 20px;
+            border-radius: 20px;
+        }
+
+        .frases-grade {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .frase-card {
+            background-color: var(--cor-preto-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-top: 4px solid var(--cor-vermelho);
+            padding: 50px 35px;
+            border-radius: 16px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transition: var(--transicao-suave);
+        }
+
+        .frase-card i.aspas-icon {
+            font-size: 3rem;
+            color: rgba(230, 0, 38, 0.08);
+            position: absolute;
+            top: 25px;
+            left: 25px;
+        }
+
+        .frase-card p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: var(--cor-branco);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .frase-card .autor-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 20px;
+        }
+
+        .frase-card .autor-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(230, 0, 38, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cor-vermelho);
+            font-weight: 600;
+        }
+
+        .frase-card .autor-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--cor-branco);
+        }
+
+        .frase-card .autor-info span {
+            font-size: 0.75rem;
+            color: var(--cor-vermelho);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .frase-card:hover {
+            transform: translateY(-10px);
+            background-color: #1a1a1a;
+            box-shadow: 0 20px 45px rgba(230, 0, 38, 0.1);
+        }
+
+        /* --- SEÇÃO 3: RESTAURANTES --- */
+        .restaurantes-grade {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .restaurante-card {
+            background-color: var(--cor-preto-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            display: flex;
+            height: 320px;
+            transition: var(--transicao-suave);
+        }
+
+        .restaurante-img-wrapper {
+            width: 45%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restaurante-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transicao-suave);
+        }
+
+        .tag-categoria {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--cor-vermelho);
+            color: var(--cor-branco);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .restaurante-corpo {
+            width: 55%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .restaurante-topo h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--cor-branco);
+        }
+
+        .restaurante-topo p {
+            font-size: 0.85rem;
+            color: var(--cor-cinza-texto);
+            line-height: 1.5;
+        }
+
+        .restaurante-detalhes {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .restaurante-meta {
+            font-size: 0.8rem;
+            color: var(--cor-cinza-claro);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .restaurante-meta span i {
+            color: var(--cor-vermelho);
+            margin-right: 6px;
+            width: 14px;
+        }
+
+        .btn-reserva-mesa {
+            color: var(--cor-vermelho);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transicao-suave);
+        }
+
+        .btn-reserva-mesa:hover {
+            color: var(--cor-branco);
+            transform: translateX(4px);
+        }
+
+        .restaurante-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(230, 0, 38, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .restaurante-card:hover .restaurante-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        /* --- PÁGINA CONTATO: FORMULÁRIO DE ATENDIMENTO --- */
+        .contato-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--cor-preto-card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-grupo {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-grupo label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            color: var(--cor-cinza-claro);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-grupo input, .form-grupo textarea {
+            width: 100%;
+            padding: 14px 20px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--cor-branco);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transicao-suave);
+        }
+
+        .form-grupo input:focus, .form-grupo textarea:focus {
+            outline: none;
+            border-color: var(--cor-vermelho);
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--cor-vermelho);
+            color: var(--cor-branco);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transicao-suave);
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--cor-vermelho-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- FLOATING HEARTS (EFEITO INTERATIVO) --- */
+        .heart-particle {
+            position: absolute;
+            color: var(--cor-vermelho);
+            pointer-events: none;
+            opacity: 0.6;
+            animation: subindoCorações linear forwards;
+            z-index: 1;
+        }
+
+        /* --- ORGANIZADO E COMPLETO RODAPÉ --- */
+        footer {
+            background-color: #030303;
+            border-top: 1px solid rgba(230, 0, 38, 0.15);
+            padding: 80px 8% 40px;
+            color: var(--cor-cinza-texto);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.2fr 1.8fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h3 {
+            color: var(--cor-branco);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            display: block;
+            width: 35px;
+            height: 2px;
+            background-color: var(--cor-vermelho);
+            margin-top: 8px;
+        }
+
+        /* Coluna Marca */
+        .footer-brand .logo-footer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--cor-branco);
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand .logo-footer i {
+            color: var(--cor-vermelho);
+        }
+
+        .footer-brand .logo-footer span {
+            color: var(--cor-vermelho);
+            font-weight: 400;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .redes-sociais {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #121212;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--cor-branco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: var(--transicao-suave);
+        }
+
+        .social-btn:hover {
+            background-color: var(--cor-vermelho);
+            color: var(--cor-branco);
+            border-color: var(--cor-vermelho);
+            transform: translateY(-3px);
+        }
+
+        /* Links Rápidos */
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--cor-cinza-texto);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transicao-suave);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--cor-vermelho);
+            transform: translateX(4px);
+        }
+
+        /* Contatos */
+        .footer-contato p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .footer-contato p i {
+            color: var(--cor-vermelho);
+            margin-top: 3px;
+        }
+
+        /* Newsletter */
+        .footer-news p {
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .news-form {
+            display: flex;
+            background-color: #121212;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 5px;
+            transition: var(--transicao-suave);
+        }
+
+        .news-form:focus-within {
+            border-color: var(--cor-vermelho);
+            box-shadow: 0 0 10px rgba(230, 0, 38, 0.15);
+        }
+
+        .news-form input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--cor-branco);
+            padding: 10px 15px;
+            flex-grow: 1;
+            font-size: 0.85rem;
+        }
+
+        .news-form button {
+            background-color: var(--cor-vermelho);
+            color: var(--cor-branco);
+            border: none;
+            outline: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transicao-suave);
+        }
+
+        .news-form button:hover {
+            background-color: var(--cor-vermelho-hover);
+        }
+
+        /* Direitos Autorais */
+        .footer-rodape-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .footer-rodape-bottom p i {
+            color: var(--cor-vermelho);
+            animation: pulsarCoracao 1.5s infinite;
+        }
+
+        .termos-politica {
+            display: flex;
+            gap: 20px;
+        }
+
+        .termos-politica a {
+            color: var(--cor-cinza-texto);
+            text-decoration: none;
+            transition: var(--transicao-suave);
+        }
+
+        .termos-politica a:hover {
+            color: var(--cor-vermelho);
+        }
+
+        /* --- ANIMAÇÕES KEYFRAMES --- */
+        @keyframes pulsarCoracao {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes subirFade {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes subindoCorações {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- RESPONSIVIDADE ADAPTATIVA --- */
+        @media (max-width: 1024px) {
+            .galeria-grade, .frases-grade {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .restaurantes-grade {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+            header.scrolled {
+                padding: 10px 5%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background-color: var(--cor-preto-profundo);
+                border-left: 1px solid rgba(230, 0, 38, 0.2);
+                flex-direction: column;
+                justify-content: center;
+                gap: 40px;
+                transition: var(--transicao-suave);
+                z-index: 999;
+            }
+
+            nav.open {
+                right: 0;
+            }
+
+            .botoes-banner {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .galeria-grade, .frases-grade {
+                grid-template-columns: 1fr;
+            }
+
+            .restaurante-card {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .restaurante-img-wrapper, .restaurante-corpo {
+                width: 100%;
+            }
+
+            .restaurante-img-wrapper {
+                height: 200px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-rodape-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO COM MENU ORGANIZADO -->
+    <header id="header-principal">
+        <a onclick="navegarPara('inicio')" class="logo" style="cursor: pointer;">
+            <i class="fa-solid fa-heart"></i> UMA SÓ <span>CARNE</span>
+        </a>
+        <div class="menu-toggle" id="menu-btn">
+            <i class="fa-solid fa-bars-staggered"></i>
+        </div>
+        <nav id="navbar">
+            <a onclick="navegarPara('inicio')" class="nav-item active" data-page="inicio">Início</a>
+            <a onclick="navegarPara('memorias')" class="nav-item" data-page="memorias">Memórias</a>
+            <a onclick="navegarPara('frases')" class="nav-item" data-page="frases">Inspirações</a>
+            <a onclick="navegarPara('restaurantes')" class="nav-item" data-page="restaurantes">Roteiros</a>
+            <a onclick="navegarPara('contato')" class="nav-item cta-header" data-page="contato">Falar Conosco</a>
+        </nav>
+    </header>
+
+    <!-- PÁGINA INICIAL: HERO COM VÍDEO & CONTAGEM -->
+    <div class="pagina page-active" id="inicio">
+        <section class="banner-hero">
+            <video class="video-bg" autoplay loop muted playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-romantic-couple-enjoying-a-sunset-on-the-beach-42319-large.mp4" type="video/mp4">
+            </video>
+            <div class="banner-overlay"></div>
+            
+            <div class="banner-conteudo">
+                <div class="tag-inicial">
+                    <i class="fa-solid fa-sparkles"></i> Temporada Dia dos Namorados
+                </div>
+                <h1>Uma Só Carne, Uma Só Vida</h1>
+                <p>Duas trajetória perfeitas que se cruzaram em um propósito maior de cumplicidade, conexão profunda e amor eterno.</p>
+                
+                <!-- Contador Regressivo para 12 de Junho -->
+                <div class="countdown-container">
+                    <div class="countdown-box">
+                        <span class="countdown-num" id="dias">00</span>
+                        <span class="countdown-label">Dias</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span class="countdown-num" id="horas">00</span>
+                        <span class="countdown-label">Horas</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span class="countdown-num" id="minutos">00</span>
+                        <span class="countdown-label">Minut.</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span class="countdown-num" id="segundos">00</span>
+                        <span class="countdown-label">Segund.</span>
+                    </div>
+                </div>
+
+                <div class="botoes-banner">
+                    <a onclick="navegarPara('memorias')" class="btn-principal">Explore Nosso Legado <i class="fa-solid fa-heart-pulse"></i></a>
+                    <a onclick="navegarPara('restaurantes')" class="btn-secundario">Ver Roteiro Romântico <i class="fa-regular fa-calendar-days"></i></a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PÁGINA 1: MEMÓRIAS EM FOTOS -->
+    <div class="pagina" id="memorias">
+        <section>
+            <div class="cabecalho-secao">
+                <span>Galeria de Momentos</span>
+                <h2>Eternizando Nosso Amor</h2>
+            </div>
+            <div class="galeria-grade">
+                <!-- Foto 1 -->
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=700&auto=format&fit=cover" alt="Conexão do Casal">
+                    <div class="galeria-overlay">
+                        <i class="fa-solid fa-heart"></i>
+                        <h3>Abraço Caloroso</h3>
+                        <p>Encontrando paz nos melhores braços do mundo.</p>
+                    </div>
+                </div>
+                <!-- Foto 2 -->
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=700&auto=format&fit=cover" alt="Olhares sinceros">
+                    <div class="galeria-overlay">
+                        <i class="fa-solid fa-heart"></i>
+                        <h3>Sintonia Fina</h3>
+                        <p>Dizendo tudo que as palavras não dão conta com um olhar.</p>
+                    </div>
+                </div>
+                <!-- Foto 3 -->
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1534008757030-27299c4371b6?q=80&w=700&auto=format&fit=cover" alt="Mãos dadas">
+                    <div class="galeria-overlay">
+                        <i class="fa-solid fa-heart"></i>
+                        <h3>Caminhar Juntos</h3>
+                        <p>O destino é lindo, mas a jornada ao seu lado é tudo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PÁGINA 2: FRASES INSPIRADORAS -->
+    <div class="pagina" id="frases">
+        <section>
+            <div class="cabecalho-secao">
+                <span>Literatura do Amor</span>
+                <h2>Mensagens para o Coração</h2>
+            </div>
+            <div id="frases-wrapper">
+                <div class="frases-grade">
+                    <!-- Card 1 -->
+                    <div class="frase-card">
+                        <i class="fa-solid fa-quote-left aspas-icon"></i>
+                        <p>"Assim, já não são dois, mas uma só carne. Portanto, o que Deus uniu, não o separe o homem."</p>
+                        <div class="autor-container">
+                            <div class="autor-avatar"><i class="fa-solid fa-heart-circle-bolt"></i></div>
+                            <div class="autor-info">
+                                <h4>Gênesis 2:24 / Mateus 19:6</h4>
+                                <span>Amor Sagrado</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="frase-card">
+                        <i class="fa-solid fa-quote-left aspas-icon"></i>
+                        <p>"Amar não é apenas olhar um para o outro, é olhar juntos na mesma direção do futuro."</p>
+                        <div class="autor-container">
+                            <div class="autor-avatar">AE</div>
+                            <div class="autor-info">
+                                <h4>Antoine de Saint-Exupéry</h4>
+                                <span>Futuro Alinhado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PÁGINA 3: RESTAURANTES (ROTEIROS) -->
+    <div class="pagina" id="restaurantes">
+        <section>
+            <div class="cabecalho-secao">
+                <span>Gastronomia e Charme</span>
+                <h2>Nossos Roteiros Românticos</h2>
+            </div>
+            <div class="restaurantes-grade">
+                <!-- Restaurante 1 -->
+                <div class="restaurante-card">
+                    <div class="restaurante-img-wrapper">
+                        <span class="tag-categoria">Bistrô Francês</span>
+                        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=600&auto=format&fit=cover" alt="Restaurante Luz de Velas">
+                    </div>
+                    <div class="restaurante-corpo">
+                        <div class="restaurante-topo">
+                            <h3>L'Amour Bistrot</h3>
+                            <p>Um ambiente intimista com iluminação suave, menu assinado por chefs e trilha sonora de jazz ao vivo.</p>
+                        </div>
+                        <div class="restaurante-detalhes">
+                            <div class="restaurante-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> Jardins, São Paulo</span>
+                                <span><i class="fa-solid fa-clock"></i> 19:30h - Especial Namorados</span>
+                            </div>
+                            <a href="#" class="btn-reserva-mesa">Reservar <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Restaurante 2 -->
+                <div class="restaurante-card">
+                    <div class="restaurante-img-wrapper">
+                        <span class="tag-categoria">Contemporâneo</span>
+                        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=600&auto=format&fit=cover" alt="Jantar Vista Panorâmica">
+                    </div>
+                    <div class="restaurante-corpo">
+                        <div class="restaurante-topo">
+                            <h3>Terraço do Amor</h3>
+                            <p>Jantar sofisticado nas alturas com uma vista panorâmica inesquecível da cidade e menu degustação premium.</p>
+                        </div>
+                        <div class="restaurante-detalhes">
+                            <div class="restaurante-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> Rooftop, Centro Histórico</span>
+                                <span><i class="fa-solid fa-clock"></i> 21:00h - Vista Exclusiva</span>
+                            </div>
+                            <a href="#" class="btn-reserva-mesa">Reservar <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PÁGINA 4: CONTATO -->
+    <div class="pagina" id="contato">
+        <section style="padding: 40px 0;">
+            <div class="cabecalho-secao">
+                <span>Atendimento Exclusivo</span>
+                <h2>Fale Conosco</h2>
+            </div>
+            <div class="contato-container">
+                <form onsubmit="event.preventDefault(); alert('Mensagem enviada com amor!');">
+                    <div class="form-grupo">
+                        <label for="nome">Seu Nome</label>
+                        <input type="text" id="nome" placeholder="Digite seu nome completo" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="email">Seu E-mail</label>
+                        <input type="email" id="email" placeholder="Digite seu melhor e-mail" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="mensagem">Mensagem Romântica ou Dúvida</label>
+                        <textarea id="mensagem" rows="5" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-enviar">Enviar Mensagem <i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- ORGANIZADO E COMPLETO RODAPÉ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col footer-brand">
+                <a onclick="navegarPara('inicio')" class="logo-footer" style="cursor: pointer;">
+                    <i class="fa-solid fa-heart"></i> UMA SÓ <span>CARNE</span>
+                </a>
+                <p>Celebrando o amor de forma sublime e eterna. Unindo propósitos através de experiências premium inesquecíveis.</p>
+                <div class="redes-sociais">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div class="footer-col footer-links">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a onclick="navegarPara('inicio')"><i class="fa-solid fa-chevron-right"></i> Início</a></li>
+                    <li><a onclick="navegarPara('memorias')"><i class="fa-solid fa-chevron-right"></i> Memórias</a></li>
+                    <li><a onclick="navegarPara('frases')"><i class="fa-solid fa-chevron-right"></i> Inspirações</a></li>
+                    <li><a onclick="navegarPara('restaurantes')"><i class="fa-solid fa-chevron-right"></i> Roteiros</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-contato">
+                <h3>Contato</h3>
+                <p><i class="fa-solid fa-envelope"></i> contato@umasocarne.com.br</p>
+                <p><i class="fa-solid fa-phone"></i> (11) 99999-8888</p>
+                <p><i class="fa-solid fa-location-dot"></i> São Paulo, SP - Brasil</p>
+            </div>
+            <div class="footer-col footer-news">
+                <h3>Novidades</h3>
+                <p>Receba em primeira mão novidades sobre roteiros e conteúdos exclusivos sobre relacionamento.</p>
+                <div class="news-form">
+                    <input type="email" placeholder="Seu e-mail">
+                    <button type="button">Assinar</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-rodape-bottom">
+            <p>&copy; 2026 Uma Só Carne. Feito com <i class="fa-solid fa-heart"></i> para todos os apaixonados.</p>
+            <div class="termos-politica">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Políticas de Privacidade</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- SISTEMA DE SCRIPT NATIVO DE PÁGINAS (SPA) & INTERAÇÃO --- -->
+    <script>
+        /* LÓGICA DE NAVEGAÇÃO ENTRE PÁGINAS REAL */
+        function navegarPara(idDaPagina) {
+            // Remove classe ativa de todas as páginas
+            const paginas = document.querySelectorAll('.pagina');
+            paginas.forEach(pag => {
+                pag.classList.remove('page-active');
+            });
+
+            // Ativa a página solicitada
+            const paginaAlvo = document.getElementById(idDaPagina);
+            if(paginaAlvo) {
+                paginaAlvo.classList.add('page-active');
+            }
+
+            // Atualiza os links do Menu Visualmente
+            const linksMenu = document.querySelectorAll('.nav-item');
+            linksMenu.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-page') === idDaPagina) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Fecha menu mobile após clique (se estiver aberto)
+            const navbar = document.getElementById('navbar');
+            if(navbar) navbar.classList.remove('open');
+
+            // Joga o usuário para o topo da nova página aberta
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* Efeito Header Fixo ao Rolar */
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header-principal');
+            if(window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        /* Menu Hamburguer Responsivo */
+        const menuBtn = document.getElementById('menu-btn');
+        const navbar = document.getElementById('navbar');
+        if(menuBtn && navbar) {
+            menuBtn.addEventListener('click', () => {
+                navbar.classList.toggle('open');
+            });
+        }
+
+        /* CONTADOR REGRESSIVO DINÂMICO */
+        function atualizarContador() {
+            const dataAlvo = new Date("June 12, 2026 00:00:00").getTime();
+            const agora = new Date().getTime();
+            const diferenca = dataAlvo - agora;
+
+            if (diferenca > 0) {
+                const d = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+                document.getElementById('dias').innerText = d < 10 ? '0' + d : d;
+                document.getElementById('horas').innerText = h < 10 ? '0' + h : h;
+                document.getElementById('minutos').innerText = m < 10 ? '0' + m : m;
+                document.getElementById('segundos').innerText = s < 10 ? '0' + s : s;
+            }
+        }
+        setInterval(atualizarContador, 1000);
+        atualizarContador();
+    </script>
+</body>
+</html>
